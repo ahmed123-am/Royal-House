@@ -60,8 +60,8 @@ async function place(req,res){
  db.prepare('INSERT INTO orders VALUES(?,?,?,?,?,?,?)').run(id,new Date().toISOString(),JSON.stringify(d),picture,mime,'جديد',process.env.TELEGRAM_BOT_TOKEN&&process.env.TELEGRAM_CHAT_ID?'قيد الإرسال':'غير مفعّل');
  json(res,{id},201);void notify(id,d.type);
 }
-const assets={'/':'index.html','/admin':'admin.html','/app.js':'app.js','/admin.js':'admin.js','/style.css':'style.css'};
-const types={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',jpeg:'image/jpeg',jpg:'image/jpeg'};
+const assets={'/':'index.html','/admin':'admin.html','/app.js':'app.js','/admin.js':'admin.js','/style.css':'style.css','/logo.svg':'logo.svg'};
+const types={html:'text/html; charset=utf-8',css:'text/css; charset=utf-8',js:'text/javascript; charset=utf-8',jpeg:'image/jpeg',jpg:'image/jpeg',svg:'image/svg+xml; charset=utf-8'};
 const port=Number(process.env.PORT||4173);
 http.createServer(async(req,res)=>{
  try{

@@ -10,8 +10,8 @@ let step=0;
 
 function showUpload(){
  const file=fields.image.files[0];
- const allowed=file&&file.size<=5*1024*1024&&['image/jpeg','image/png'].includes(file.type);
- fields.image.setCustomValidity(file&&!allowed?'اختار صورة JPG أو PNG حتى ٥ ميجابايت':'');
+ const allowed=file&&file.size<=4*1024*1024&&['image/jpeg','image/png'].includes(file.type);
+ fields.image.setCustomValidity(file&&!allowed?'اختار صورة JPG أو PNG حتى ٤ ميجابايت':'');
  $('fileLabel').textContent=file?file.name:'＋ أضف صورة توضح طلبك';
  $('clearUpload').hidden=!file;
 }
